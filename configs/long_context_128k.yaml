@@ -1,0 +1,11 @@
+# Overlay config for 128k long-context extension.
+rope_scaling:
+  enabled: true
+  factor: 16.0
+  original_max_position_embeddings: 8192
+
+max_position_embeddings: 131072
+rope_base: 1000000.0
+tmrope_temporal_scale: 1.25
+tmrope_audio_scale: 2.5
+tmrope_video_scale: 2.0
