@@ -1,0 +1,17 @@
+version: 1
+stage: talker
+train:
+- path: /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage3/train_clean.jsonl
+  format: jsonl
+  required_fields: &id001
+  - text
+eval:
+- path: /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage3/eval_clean.jsonl
+  format: jsonl
+  required_fields: *id001
+governance:
+  profile_path: /workspace/cm_omni_industrial_from_scratch_code/configs/governance/offline_stage3_talker_governance.yaml
+  train_report_path: /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage3/train_governance_report.json
+  eval_report_path: /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage3/eval_governance_report.json
+  train_rejected_path: /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage3/train_rejected.jsonl
+  eval_rejected_path: /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage3/eval_rejected.jsonl

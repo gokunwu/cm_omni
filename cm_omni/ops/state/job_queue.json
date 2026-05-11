@@ -1,0 +1,25 @@
+{
+  "pending": [
+    {
+      "job_id": "bootstrap-smoke",
+      "priority": 0,
+      "stage": "text_pretrain",
+      "config": "configs/stage1_text_pretrain_3b.yaml"
+    },
+    {
+      "job_id": "bootstrap-smoke",
+      "priority": 0,
+      "stage": "text_pretrain",
+      "config": "configs/stage1_text_pretrain_3b.yaml"
+    },
+    {
+      "job_id": "bootstrap-smoke",
+      "priority": 0,
+      "stage": "text_pretrain",
+      "config": "configs/stage1_text_pretrain_3b.yaml"
+    }
+  ],
+  "running": [],
+  "completed": [],
+  "failed": []
+}

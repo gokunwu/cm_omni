@@ -1,0 +1,37 @@
+version: 1
+name: offline_stage3_talker_governance
+
+offline:
+  schema:
+    required_fields: [id, source, text]
+    text_fields: [text, prompt, messages]
+
+  filters:
+    min_text_chars: 2
+    max_text_chars: 65536
+    min_unique_char_ratio: 0.01
+    blocked_sources: []
+    allowed_sources: []
+
+  safety:
+    block_pii: false
+    redact_pii: true
+    max_toxicity_score: 0.5
+
+  dedup:
+    exact_enabled: true
+    exact_fields: [text, codec_tokens]
+    semantic_enabled: true
+    semantic_similarity_threshold: 0.995
+    semantic_ngram_size: 2
+
+  sampling:
+    max_records: 0
+    max_records_per_source: 0
+    shuffle: true
+    seed: 44
+
+  output:
+    keep_fields: []
+    normalize_whitespace: true
+    max_record_bytes: 262144

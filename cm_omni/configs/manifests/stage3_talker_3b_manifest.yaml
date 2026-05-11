@@ -1,0 +1,12 @@
+version: 1
+stage: talker
+
+train:
+  - path: "s3://cm-omni/stage3-talker/train.parquet"
+    format: parquet
+    required_fields: ["text", "audio"]
+
+eval:
+  - path: "s3://cm-omni/stage3-talker/val.parquet"
+    format: parquet
+    required_fields: ["text", "audio"]

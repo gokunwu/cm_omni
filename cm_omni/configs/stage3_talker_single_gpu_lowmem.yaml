@@ -1,0 +1,58 @@
+stage: talker
+model_config: configs/model_single_gpu_lowmem.yaml
+seed: 44
+
+optimization:
+  lr: 1.5e-4
+  min_lr: 1.0e-5
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  grad_clip: 1.0
+  grad_accum_steps: 4
+
+schedule:
+  total_steps: 20000
+  warmup_steps: 500
+  log_every: 5
+  save_every: 0
+  eval_every: 0
+
+data:
+  paths:
+    - /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage3/train_clean.jsonl
+  val_paths:
+    - /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage3/eval_clean.jsonl
+  global_batch_size: 32
+  micro_batch_size: 1
+  seq_len: 256
+
+parallel:
+  launcher: torchrun
+  nnodes: 1
+  nproc_per_node: 1
+  fsdp: true
+  deepspeed_zero3: false
+
+loss_weights:
+  text_loss: 0.8
+  speech_loss: 1.0
+
+runtime:
+  allow_model_download: false
+  precision: bf16
+  production_mode: false
+  strict_tokenizer: false
+  strict_dependencies: false
+  strict_media_frontend: false
+  strict_speech_codec: false
+  enable_raw_media_frontend: false
+  tokenizer_path: checkpoints/tokenizers/qwen25_omni_hf
+  speech_codec_backend: dummy
+  speech_codec_path: ""
+  speech_codec_bandwidth: 6.0
+  data_manifest_path: configs/manifests_generated/stage3_talker_governed_manifest.yaml
+  strict_data_manifest: true
+  enable_data_governance: true
+  strict_data_governance: false
+  data_governance_profile_path: configs/governance/stage3_talker_3b_governance.yaml
+  data_governance_report_dir: logs/data_governance

@@ -1,0 +1,23 @@
+version: 1
+name: stage1_text_pretrain_3b_governance
+
+filters:
+  required_any_fields: [text, messages, prompt]
+  min_text_chars: 8
+  max_text_chars: 32768
+
+dedup:
+  enabled: true
+  fields: [text, prompt]
+  semantic_enabled: true
+  semantic_similarity_threshold: 0.98
+  semantic_ngram_size: 3
+
+sampling:
+  max_records: 0
+  shuffle: true
+  seed: 42
+
+safety:
+  block_pii: true
+  max_toxicity_score: 0.4

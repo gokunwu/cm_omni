@@ -10,5 +10,8 @@ checkpoints/
 logs/
 dist/
 *.tar.gz
+*.tar
+*.zip
 *.egg-info/
 .DS_Store
+cm_omni_industrial_from_scratch_code*/

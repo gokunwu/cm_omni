@@ -1,0 +1,17 @@
+{
+  "profile_path": "/workspace/cm_omni_industrial_from_scratch_code/configs/governance/offline_stage23_governance.yaml",
+  "input_records": 64,
+  "output_records": 64,
+  "rejected_records": 0,
+  "rejection_reasons": {},
+  "dropped_exact_dedup": 0,
+  "dropped_semantic_dedup": 0,
+  "dropped_max_records": 0,
+  "dropped_max_records_per_source": 0,
+  "dropped_max_record_bytes": 0,
+  "source_counts": {
+    "synthetic_stage2_generator": 64
+  },
+  "output_path": "/workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage2/eval_clean.jsonl",
+  "rejected_output_path": "/workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/governed/stage2/eval_rejected.jsonl"
+}

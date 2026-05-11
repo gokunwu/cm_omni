@@ -1,0 +1,49 @@
+{
+  "datasets": {
+    "bootstrap": {
+      "versions": {
+        "v20260425T110830Z": {
+          "dataset": "bootstrap",
+          "version": "v20260425T110830Z",
+          "uri": "local://bootstrap",
+          "checksum": "bootstrap",
+          "schema_version": "v1",
+          "created_at_utc": "20260425T110830Z",
+          "parent_version": "",
+          "metadata": {
+            "note": "initial control-plane state"
+          },
+          "status": "registered"
+        },
+        "v20260425T110958Z": {
+          "dataset": "bootstrap",
+          "version": "v20260425T110958Z",
+          "uri": "local://bootstrap",
+          "checksum": "bootstrap",
+          "schema_version": "v1",
+          "created_at_utc": "20260425T110958Z",
+          "parent_version": "",
+          "metadata": {
+            "note": "initial control-plane state"
+          },
+          "status": "registered"
+        },
+        "v20260425T114452Z": {
+          "dataset": "bootstrap",
+          "version": "v20260425T114452Z",
+          "uri": "local://bootstrap",
+          "checksum": "bootstrap",
+          "schema_version": "v1",
+          "created_at_utc": "20260425T114452Z",
+          "parent_version": "",
+          "metadata": {
+            "note": "initial control-plane state"
+          },
+          "status": "registered"
+        }
+      },
+      "active_version": "v20260425T110830Z",
+      "frozen_version": ""
+    }
+  }
+}

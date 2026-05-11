@@ -1,0 +1,24 @@
+version: 1
+name: stage2_omni_pretrain_3b_governance
+
+filters:
+  required_any_fields: [messages, text, prompt]
+  min_text_chars: 4
+  max_text_chars: 65536
+  min_quality_score: 0.0
+
+dedup:
+  enabled: true
+  fields: [text, prompt, messages]
+  semantic_enabled: true
+  semantic_similarity_threshold: 0.97
+  semantic_ngram_size: 3
+
+sampling:
+  max_records: 0
+  shuffle: true
+  seed: 43
+
+safety:
+  block_pii: true
+  max_toxicity_score: 0.35

@@ -1,0 +1,36 @@
+vocab_size: 151936
+speech_vocab_size: 1024
+num_speech_codebooks: 8
+pad_token_id: 0
+bos_token_id: 1
+eos_token_id: 2
+
+d_model: 2048
+n_heads: 16
+n_layers: 24
+ffw_multiplier: 3.0
+dropout: 0.0
+max_position_embeddings: 16384
+
+rope_base: 1000000.0
+tmrope_temporal_scale: 1.0
+tmrope_audio_scale: 2.5
+tmrope_video_scale: 1.8
+
+talker_rnn_layers: 2
+talker_dropout: 0.1
+
+tie_word_embeddings: false
+gradient_checkpointing: true
+
+modality:
+  image_input_dim: 1536
+  audio_input_dim: 256
+  video_input_dim: 1024
+  audio_block_size: 8
+  video_block_size: 4
+
+rope_scaling:
+  enabled: true
+  factor: 2.0
+  original_max_position_embeddings: 16384

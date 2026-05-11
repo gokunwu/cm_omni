@@ -1,0 +1,1 @@
+{"id": "talker_000003_with_audio_ref", "source": "synthetic_demo", "text": "这条样本带有参考音频路径，可用于测试音频读取和 codec token 对齐。", "speaker": "synthetic_ref_001", "sample_rate": 16000, "audio_path": "assets/audio_001.wav", "codec_format": "single_codebook_demo", "codec_tokens": [8, 14, 21, 34, 55, 89, 144, 233, 144, 89, 55, 34, 21, 14, 8]}

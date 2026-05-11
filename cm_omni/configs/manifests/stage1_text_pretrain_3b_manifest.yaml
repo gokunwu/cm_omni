@@ -1,0 +1,12 @@
+version: 1
+stage: text_pretrain
+
+train:
+  - path: "s3://cm-omni/stage1-text/{000000..099999}.tar"
+    format: webdataset
+    required_fields: ["text"]
+
+eval:
+  - path: "s3://cm-omni/stage1-text-val/{000000..001999}.tar"
+    format: webdataset
+    required_fields: ["text"]

@@ -1,0 +1,14 @@
+version: 1
+datasets:
+  - name: stage1_text
+    license: internal_eval_only
+    source: s3://cm-omni/stage1-text
+    owner: data_platform
+  - name: stage2_omni
+    license: internal_eval_only
+    source: s3://cm-omni/stage2
+    owner: data_platform
+  - name: stage3_talker
+    license: internal_eval_only
+    source: s3://cm-omni/stage3
+    owner: speech_team

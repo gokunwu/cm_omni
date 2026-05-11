@@ -1,0 +1,1 @@
+请在 GPU 服务器上放置真实短视频文件 assets/video_001.mp4 后，再启用 data/omni_sft_video_optional.jsonl。

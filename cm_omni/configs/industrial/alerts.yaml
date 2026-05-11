@@ -1,0 +1,11 @@
+version: 1
+rules:
+  - metric: total_loss
+    op: ">"
+    threshold: 20.0
+  - metric: grad_norm
+    op: ">"
+    threshold: 1000.0
+  - metric: oom_count
+    op: ">"
+    threshold: 0

@@ -1,0 +1,7 @@
+version: 1
+stage: talker
+rules:
+  - metric: total_loss
+    max: 8.0
+  - metric: speech_loss
+    max: 6.0

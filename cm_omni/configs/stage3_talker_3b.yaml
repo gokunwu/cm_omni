@@ -1,0 +1,58 @@
+stage: talker
+model_config: configs/model_3b_qwen25_omni_style.yaml
+seed: 44
+
+optimization:
+  lr: 1.5e-4
+  min_lr: 1.0e-5
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  grad_clip: 1.0
+
+schedule:
+  total_steps: 200000
+  warmup_steps: 3000
+  log_every: 10
+  save_every: 1000
+
+data:
+  format: mixed
+  paths:
+    - "s3://cm-omni/stage3-talker/train.parquet"
+  val_paths:
+    - "s3://cm-omni/stage3-talker/val.parquet"
+  global_batch_size: 512
+  micro_batch_size: 2
+  seq_len: 2048
+
+parallel:
+  launcher: torchrun
+  nnodes: 8
+  nproc_per_node: 8
+  fsdp: false
+  deepspeed_zero3: true
+  deepspeed_config: configs/deepspeed_zero3_bf16.json
+
+loss_weights:
+  text_loss: 0.8
+  speech_loss: 1.0
+
+runtime:
+  allow_model_download: false
+  precision: bf16
+  production_mode: true
+  strict_tokenizer: true
+  strict_dependencies: true
+  strict_media_frontend: true
+  strict_speech_codec: true
+  enable_raw_media_frontend: true
+  tokenizer_path: checkpoints/tokenizers/qwen25_omni_hf
+  speech_codec_backend: hf_encodec
+  speech_codec_path: checkpoints/codecs/encodec_24khz
+  speech_codec_bandwidth: 6.0
+  data_manifest_path: configs/manifests/stage3_talker_3b_manifest.yaml
+  strict_data_manifest: true
+  enable_data_governance: true
+  strict_data_governance: true
+  data_governance_profile_path: configs/governance/stage3_talker_3b_governance.yaml
+  data_governance_report_dir: logs/data_governance

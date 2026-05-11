@@ -1,0 +1,7 @@
+version: 1
+stage: text_pretrain
+rules:
+  - metric: total_loss
+    max: 6.0
+  - metric: num_eval_records
+    min: 1

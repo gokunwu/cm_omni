@@ -1,0 +1,23 @@
+version: 1
+name: stage3_talker_3b_governance
+
+filters:
+  required_any_fields: [text, messages, prompt, codec_tokens, speech_labels, audio]
+  min_text_chars: 1
+  max_text_chars: 32768
+
+dedup:
+  enabled: true
+  fields: [text, codec_tokens, speech_labels, audio]
+  semantic_enabled: true
+  semantic_similarity_threshold: 0.99
+  semantic_ngram_size: 2
+
+sampling:
+  max_records: 0
+  shuffle: true
+  seed: 44
+
+safety:
+  block_pii: true
+  max_toxicity_score: 0.3

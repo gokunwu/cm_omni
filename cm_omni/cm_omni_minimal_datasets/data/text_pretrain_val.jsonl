@@ -1,0 +1,1 @@
+{"id": "text_000003", "source": "synthetic_demo", "text": "Thinker-Talker 架构将理解推理和语音生成解耦。Thinker 负责文本、多模态理解和推理，Talker 根据 Thinker 的隐藏状态生成离散语音 token，再通过 codec decoder 还原为语音波形。"}

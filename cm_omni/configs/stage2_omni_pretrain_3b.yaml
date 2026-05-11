@@ -1,0 +1,67 @@
+stage: omni_pretrain
+model_config: configs/model_3b_qwen25_omni_style.yaml
+seed: 43
+
+optimization:
+  lr: 2.0e-4
+  min_lr: 2.0e-5
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  grad_clip: 1.0
+
+schedule:
+  total_steps: 450000
+  warmup_steps: 5000
+  log_every: 10
+  save_every: 1000
+
+data:
+  text_format: webdataset
+  image_format: webdataset
+  audio_format: parquet
+  video_format: parquet
+  paths:
+    - "s3://cm-omni/stage2-text-image/train/{000000..199999}.tar"
+    - "s3://cm-omni/stage2-audio/train.parquet"
+    - "s3://cm-omni/stage2-video/train.parquet"
+  val_paths:
+    - "s3://cm-omni/stage2-text-image/val/{000000..001999}.tar"
+    - "s3://cm-omni/stage2-audio/val.parquet"
+    - "s3://cm-omni/stage2-video/val.parquet"
+  global_batch_size: 768
+  micro_batch_size: 1
+  seq_len_text: 4096
+  seq_len_audio: 2048
+  seq_len_video: 1024
+
+parallel:
+  launcher: torchrun
+  nnodes: 16
+  nproc_per_node: 8
+  fsdp: false
+  deepspeed_zero3: true
+  deepspeed_config: configs/deepspeed_zero3_bf16.json
+
+loss_weights:
+  text_loss: 1.0
+  speech_loss: 0.7
+
+runtime:
+  allow_model_download: false
+  precision: bf16
+  production_mode: true
+  strict_tokenizer: true
+  strict_dependencies: true
+  strict_media_frontend: true
+  strict_speech_codec: true
+  enable_raw_media_frontend: true
+  tokenizer_path: checkpoints/tokenizers/qwen25_omni_hf
+  speech_codec_backend: hf_encodec
+  speech_codec_path: checkpoints/codecs/encodec_24khz
+  speech_codec_bandwidth: 6.0
+  data_manifest_path: configs/manifests/stage2_omni_pretrain_3b_manifest.yaml
+  strict_data_manifest: true
+  enable_data_governance: true
+  strict_data_governance: true
+  data_governance_profile_path: configs/governance/stage2_omni_pretrain_3b_governance.yaml
+  data_governance_report_dir: logs/data_governance

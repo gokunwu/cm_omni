@@ -1,0 +1,45 @@
+stage: text_pretrain
+model_config: configs/model_single_gpu_lowmem.yaml
+seed: 42
+
+optimization:
+  lr: 3.0e-4
+  min_lr: 3.0e-5
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  grad_clip: 1.0
+  grad_accum_steps: 8
+
+schedule:
+  total_steps: 300000
+  warmup_steps: 2000
+  log_every: 10
+  save_every: 1000
+  eval_every: 0
+
+data:
+  format: jsonl
+  paths:
+    - /workspace/cm_omni_industrial_from_scratch_code/cm_omni_minimal_datasets/data/text_pretrain_train.jsonl
+  global_batch_size: 128
+  micro_batch_size: 1
+  seq_len: 1024
+
+parallel:
+  launcher: torchrun
+  nnodes: 1
+  nproc_per_node: 1
+  fsdp: true
+  deepspeed_zero3: false
+
+runtime:
+  allow_model_download: false
+  precision: bf16
+  production_mode: false
+  strict_tokenizer: false
+  strict_dependencies: false
+  tokenizer_path: checkpoints/tokenizers/qwen25_omni_hf
+  enable_data_governance: true
+  strict_data_governance: false
+  data_governance_profile_path: configs/governance/stage1_text_pretrain_3b_governance.yaml
+  data_governance_report_dir: logs/data_governance
